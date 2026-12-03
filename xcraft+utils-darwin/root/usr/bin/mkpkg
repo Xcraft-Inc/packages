@@ -94,12 +94,14 @@ staple()
   return $?
 }
 
-if [ -n "$bin" ]; then
-  # Sign the executable to wrap in a package
-  echo "Sign $bin"
-  if ! sign_bin "$bin" "$signAppId"; then
-    >&2 echo "Signature of $bin has failed"
-    exit 1
+if [ "$XCRAFT_SKIP_SIGNING" != "1" ]; then
+  if [ -n "$bin" ]; then
+    # Sign the executable to wrap in a package
+    echo "Sign $bin"
+    if ! sign_bin "$bin" "$signAppId"; then
+      >&2 echo "Signature of $bin has failed"
+      exit 1
+    fi
   fi
 fi
 
@@ -110,30 +112,32 @@ if ! build "$package" "$id" "$version" "$root" "$scripts"; then
   exit 2
 fi
 
-if [ -n "$signInstId" ]; then
-  # Sign the package
-  echo "Sign $package"
-  mv -f "$package" "${package%.pkg}_.pkg"
-  if ! sign_pkg "${package%.pkg}_.pkg" "$package" "$signInstId"; then
-    >&2 echo "Signature of package $package has failed"
-    exit 3
-  fi
-  rm -f "${package%.pkg}_.pkg"
-fi
-
-if [ -n "$acUsername" ]; then
-  # Notarize the package
-  echo "Notarize $package"
-  if ! notarize "$package" "$acUsername" "$acPassword" "$acTeamId"; then
-    >&2 echo "Notarization of package $package has failed"
-    exit 4
+if [ "$XCRAFT_SKIP_SIGNING" != "1" ]; then
+  if [ -n "$signInstId" ]; then
+    # Sign the package
+    echo "Sign $package"
+    mv -f "$package" "${package%.pkg}_.pkg"
+    if ! sign_pkg "${package%.pkg}_.pkg" "$package" "$signInstId"; then
+      >&2 echo "Signature of package $package has failed"
+      exit 3
+    fi
+    rm -f "${package%.pkg}_.pkg"
   fi
 
-  # Staple the ticket into the package
-  echo "Staple ticket into $package"
-  if ! staple "$package"; then
-    >&2 echo "Staple of the ticket into $package has failed"
-    exit 5
+  if [ -n "$acUsername" ]; then
+    # Notarize the package
+    echo "Notarize $package"
+    if ! notarize "$package" "$acUsername" "$acPassword" "$acTeamId"; then
+      >&2 echo "Notarization of package $package has failed"
+      exit 4
+    fi
+
+    # Staple the ticket into the package
+    echo "Staple ticket into $package"
+    if ! staple "$package"; then
+      >&2 echo "Staple of the ticket into $package has failed"
+      exit 5
+    fi
   fi
 fi
 

@@ -104,37 +104,39 @@ staple()
   return $?
 }
 
-# Sign the executable
-echo "Sign $app"
-if ! sign_app "$app" "$signAppId"; then
-  >&2 echo "Signature of $app has failed"
-  exit 1
-fi
-
-# Inflate
-echo "Inflate $app"
-if ! inflate "$app"; then
-  >&2 echo "Inflate of app $app has failed"
-  exit 2
-fi
-
-# Notarize the app
-echo "Notarize $app"
-if ! notarize "$app" "$acUsername" "$acPassword" "$acTeamId"; then
-  >&2 echo "Notarization of app $app has failed"
-  if ! notarize "$app" "$acUsername" "$acPassword" "$acTeamId"; then
-    >&2 echo "Notarization of app $app has failed (last retry)"
-    exit 4
+if [ "$XCRAFT_SKIP_SIGNING" != "1" ]; then
+  # Sign the executable
+  echo "Sign $app"
+  if ! sign_app "$app" "$signAppId"; then
+    >&2 echo "Signature of $app has failed"
+    exit 1
   fi
-fi
 
-# Staple the ticket into the app
-echo "Staple ticket into $app"
-if ! staple "$app"; then
-  >&2 echo "Staple of the ticket into $app has failed"
+  # Inflate
+  echo "Inflate $app"
+  if ! inflate "$app"; then
+    >&2 echo "Inflate of app $app has failed"
+    exit 2
+  fi
+
+  # Notarize the app
+  echo "Notarize $app"
+  if ! notarize "$app" "$acUsername" "$acPassword" "$acTeamId"; then
+    >&2 echo "Notarization of app $app has failed"
+    if ! notarize "$app" "$acUsername" "$acPassword" "$acTeamId"; then
+      >&2 echo "Notarization of app $app has failed (last retry)"
+      exit 4
+    fi
+  fi
+
+  # Staple the ticket into the app
+  echo "Staple ticket into $app"
   if ! staple "$app"; then
-    >&2 echo "Staple of the ticket into $app has failed (last retry)"
-    exit 5
+    >&2 echo "Staple of the ticket into $app has failed"
+    if ! staple "$app"; then
+      >&2 echo "Staple of the ticket into $app has failed (last retry)"
+      exit 5
+    fi
   fi
 fi
 

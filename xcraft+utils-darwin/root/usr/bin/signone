@@ -29,11 +29,13 @@ sign_one()
   return $?
 }
 
-# Sign the binary
-echo "Sign $bin"
-if ! sign_one "$bin" "$signAppId"; then
-  >&2 echo "Signature of $bin has failed"
-  exit 1
+if [ "$XCRAFT_SKIP_SIGNING" != "1" ]; then
+  # Sign the binary
+  echo "Sign $bin"
+  if ! sign_one "$bin" "$signAppId"; then
+    >&2 echo "Signature of $bin has failed"
+    exit 1
+  fi
 fi
 
 echo "Sign done"
