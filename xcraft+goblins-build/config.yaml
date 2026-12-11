@@ -49,7 +49,7 @@ dependency:
           - darwin-i386
           - darwin-amd64
           - darwin-aarch64
-    microsoft+buildtools:
+    microsoft+buildtools-2026:
       - version: ''
         architecture:
           - mswindows-i386

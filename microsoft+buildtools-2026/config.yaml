@@ -1,0 +1,74 @@
+name: microsoft+buildtools-2026
+version: 18.13.0+12503.80
+$version: 18.13.0+12503.80
+distribution: toolchain/
+maintainer:
+  name: Mathieu Schroeter
+  email: schroeter@epsitec.ch
+architecture:
+  - mswindows-i386
+  - mswindows-amd64
+description:
+  brief: Microsoft Build Tools 2026
+  long: 'Build Windows desktop applications using the Microsoft C++ toolset, ATL, or MFC.'
+dependency:
+  install:
+    xcraft+peon:
+      - version: ''
+        architecture: []
+bump: []
+data:
+  get:
+    uri: 'https://owncloud.epsitec.ch/owncloud/public.php/dav/files/ncQE73jxXiTKkyn'
+    mirrors: []
+    ref: ''
+    $ref: ''
+    out: 'microsoft+buildtools-2026-<THIS.$VERSION>.zip'
+    externals: true
+  type: bin
+  configure: ''
+  rules:
+    type: configure
+    location: data/microsoft+buildtools-2026-<THIS.$VERSION>
+    args:
+      postinst: |-
+        !vs_BuildTools.exe
+          --quiet
+          --norestart
+          --wait
+          --noWeb
+          --nocache
+          --noUpdateInstaller
+          --locale En-us
+          --path cache=<PEON.ROOTDRIVE>\xcraft\tmp\buildtools
+          --add Microsoft.Component.MSBuild
+          --add Microsoft.VisualStudio.Component.CoreBuildTools
+          --add Microsoft.VisualStudio.Component.Roslyn.Compiler
+          --add Microsoft.VisualStudio.Component.TestTools.BuildTools
+          --add Microsoft.VisualStudio.Component.TextTemplating
+          --add Microsoft.VisualStudio.Component.VC.ASAN
+          --add Microsoft.VisualStudio.Component.VC.ATL
+          --add Microsoft.VisualStudio.Component.VC.ATLMFC
+          --add Microsoft.VisualStudio.Component.VC.CMake.Project
+          --add Microsoft.VisualStudio.Component.VC.CoreBuildTools
+          --add Microsoft.VisualStudio.Component.VC.Redist.14.Latest
+          --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64
+          --add Microsoft.VisualStudio.Component.Vcpkg
+          --add Microsoft.VisualStudio.Component.Windows10SDK
+          --add Microsoft.VisualStudio.Component.Windows11SDK.26100
+          --add Microsoft.VisualStudio.ComponentGroup.NativeDesktop.Core
+          --add Microsoft.VisualStudio.Workload.MSBuildTools
+          --add Microsoft.VisualStudio.Workload.VCTools
+      prerm: |-
+        !"C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe"
+          /uninstall
+          --quiet
+          --locale En-us
+    env: {}
+  env:
+    path:
+      - 'C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/MSBuild/Current/Bin<OS.ARCH=x64?/amd64:>'
+    other:
+      CL_TOOL_EXE: 'C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.52.37025/bin/Host<OS.ARCH=x32?x86:x64>/<OS.ARCH=x32?x86:x64>/cl.exe'
+      MSBUILDDISABLENODEREUSE: '1'
+  embedded: true
