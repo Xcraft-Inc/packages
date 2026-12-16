@@ -1,13 +1,27 @@
 #!/bin/bash
 
-COMMAND="$(dirname "$0")/../../bin/cc"
+EXE=cc
+SELF="$(readlink -f "$(command -v -- "$0")")"
+
+COMMAND="$(dirname "$0")/../../bin/$EXE"
 if ! command -v "$COMMAND" >/dev/null; then
-    COMMAND="cc"
+    COMMAND=""
+    IFS=: read -ra dirs <<< "$PATH"
+    for d in "${dirs[@]}"; do
+        cmd="${d:-.}/$EXE"
+        if [ -x "$cmd" ] && ! [ "$cmd" -ef "$SELF" ]; then
+            COMMAND="$cmd"
+            break
+        fi
+    done
+fi
+
+if [ -z "$COMMAND" ]; then
+    exit 1
 fi
 
 if ! command -v ccache >/dev/null; then
-    "$COMMAND" "$@"
-    exit
+    exec "$COMMAND" "$@"
 fi
 
 if [ -n "${PEON_SHARE}" ]; then
@@ -15,6 +29,7 @@ if [ -n "${PEON_SHARE}" ]; then
 else
     CCACHE_BASEDIR=${XCRAFT_DEVROOT}
 fi
+
 export CCACHE_BASEDIR
 
 exec ccache "$COMMAND" "$@"
