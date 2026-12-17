@@ -1,0 +1,62 @@
+subpackage:
+  - runtime*
+  - 'x+bin:linux-aarch64'
+name: prusa3d+prusa-connect-rpi64
+version: 0.1.0~beta.4
+$version: 0.1.0-beta.4
+distribution: raspberry/
+maintainer:
+  name: Mathieu Schroeter
+  email: schroeter@epsitec.ch
+architecture:
+  - source
+description:
+  brief: 'Prusa Connect: a local server for your printers'
+  long: 'Prusa Connect is a server for your 3D printers that you run yourself.'
+dependency:
+  build:
+    xcraft+base-build:
+      - version: ''
+        architecture: []
+    google+go-27:
+      - version: ''
+        architecture: []
+  make:
+    xcraft+base-make:
+      - version: ''
+        architecture: []
+bump: []
+data:
+  get:
+    uri: 'https://github.com/prusa3d/prusa-connect/archive/refs/tags/v<THIS.$VERSION>.tar.gz'
+    mirrors: []
+    ref: ''
+    $ref: ''
+    out: ''
+    externals: true
+    prepare: ''
+  type: src
+  configure: ''
+  rules:
+    type: script
+    location: data/prusa-connect-<THIS.$VERSION>
+    args:
+      postinst: ''
+      prerm: ''
+      makeall: |-
+        !make build-cross ARCH=aarch64 VARIANT=minimal
+      maketest: ''
+      makeinstall: |-
+        !  mkdir -p <PEON.PREFIXDIR.X+BIN>/bin
+        && mv bin/prusa_connect_minimal_aarch64 <PEON.PREFIXDIR.X+BIN>/bin/prusa_connect
+    test: none
+    env:
+      GOROOT: <PEON.ENV.GOROOT_27>
+      PATH: '<PEON.ENV.GOROOT_27>/bin:<PEON.ENV.PATH>'
+  deploy: ''
+  env:
+    path: []
+    other: {}
+  embedded: true
+  runtime:
+    configure: ''
