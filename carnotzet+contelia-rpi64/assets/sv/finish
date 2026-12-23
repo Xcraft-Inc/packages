@@ -1,6 +1,9 @@
 #!/bin/sh
 
-if [ "$1" -eq 42 ]; then
+backup="/tmp/sources.list.update"
+
+# Even with 42, prevent shutdown when an upgrade is running
+if [ ! -f "$backup" ] && [ "$1" -eq 42 ]; then
   /usr/bin/pisugar-poweroff -c 0 -m "PiSugar 3"
 fi
 
