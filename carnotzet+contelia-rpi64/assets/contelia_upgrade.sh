@@ -25,7 +25,7 @@ wpkg_upgrade() {
   cat "$log" | logger -t contelia_upgrade
   rm -rf "$log"
 
-  cp -f "$backup" "$sources"
+  mv -f "$backup" "$sources"
   return $result
 }
 
