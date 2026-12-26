@@ -1,6 +1,6 @@
 name: microsoft+dotnet-sdk-100-win
-version: 10.0.404
-$version: 10.0.404
+version: 10.0.405
+$version: 10.0.405
 distribution: toolchain/
 maintainer:
   name: Mathieu Schroeter
@@ -26,7 +26,7 @@ data:
     $ref: ''
     out: ''
     externals: true
-    $hash: 10.0.404@f94f02eb8451605a893164bbd9c14e7f00ac8914c370c322822e6ac91b106bcc.zip
+    $hash: 10.0.405@d88229e853e254122027af63a802d62bbc70e3e83779b1a7adfebb00def9c794.zip
   type: bin
   configure: ''
   rules:

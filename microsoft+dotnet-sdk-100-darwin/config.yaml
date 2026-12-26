@@ -1,6 +1,6 @@
 name: microsoft+dotnet-sdk-100-darwin
-version: 10.0.404
-$version: 10.0.404
+version: 10.0.405
+$version: 10.0.405
 distribution: toolchain/
 maintainer:
   name: Mathieu Schroeter
@@ -29,7 +29,7 @@ data:
     $ref: ''
     out: ''
     externals: true
-    $hash: 10.0.404@43975ff4e35960556072da9300f4a77bc8dfa2dbe688b8812af32861a47069d5.tar.gz
+    $hash: 10.0.405@760e29533f567fcf68635b7dcfb3518d268e2e1465986a50ce0a8f0a05a68610.tar.gz
   type: bin
   configure: |-
     yield exec(

@@ -1,6 +1,6 @@
 name: microsoft+dotnet-sdk-110-win
-version: 11.0.100
-$version: 11.0.100
+version: 11.0.101
+$version: 11.0.101
 distribution: toolchain/
 maintainer:
   name: Mathieu Schroeter
@@ -26,7 +26,7 @@ data:
     $ref: ''
     out: ''
     externals: true
-    $hash: 11.0.100@ae800f1fa1a6428e0d7c740bb745d9414f15334118c51e246dab9850b738fadd.zip
+    $hash: 11.0.101@de706aea182b1552e652f6e8827ccf0b8d6ee3e6ab52f924df6b2aebc34286e2.zip
   type: bin
   configure: ''
   rules:

@@ -1,6 +1,6 @@
 name: microsoft+dotnet-sdk-100-linux
-version: 10.0.404
-$version: 10.0.404
+version: 10.0.405
+$version: 10.0.405
 distribution: toolchain/
 maintainer:
   name: Mathieu Schroeter
@@ -29,7 +29,7 @@ data:
     $ref: ''
     out: ''
     externals: true
-    $hash: 10.0.404@c0610757a818fde4b960d27a0ac421f273068a05dc5ec7abafc01dbf84e9cb4d.tar.gz
+    $hash: 10.0.405@503f51433c556f1e9c7dacfd2f30d0c77fa4a4d0d9fb0d80859255a15f7fd56f.tar.gz
   type: bin
   configure: |-
     yield exec(
